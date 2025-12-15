@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ideal Barber Shop — Demo</title>
+  <meta name="description" content="Modern barbershop — haircuts, shaves, grooming. Book online." />
+  <style>
+    /* ===== Reset & Base ===== */
+    :root{
+      --accent:#D54F1A;
+      --bg:#0f0f12;
+      --card:#111216;
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:#0b0b0c;color:#f6f6f6;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+
+    /* ===== NAV ===== */
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;position:sticky;top:0;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.35));backdrop-filter:blur(6px);z-index:30}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7b2b0f);display:flex;align-items:center;justify-content:center;font-weight:800}
+    .brand h1{font-size:1rem}
+    .menu{display:flex;gap:18px}
+    .menu a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    .menu a:hover{background:var(--glass);color:#fff}
+
+    /* ===== HERO ===== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:48px;max-width:1200px;margin:30px auto}
+    .hero-left h2{font-size:2.6rem;margin-bottom:12px}
+    .hero-left p{color:#cfcfcf;margin-bottom:18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#fff;padding:12px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .hero-right{background-image:url(5-Caesar-with-Low-Fade.jpg);background-size:cover;background-position:center;border-radius:14px;height:360px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+
+    /* ===== SERVICES & CARDS ===== */
+    .cards{display:flex;gap:18px;margin:24px auto;max-width:1200px;padding:0 18px;flex-wrap:wrap;justify-content:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;width:260px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    .card h4{margin-bottom:6px}
+    .price{color:var(--accent);font-weight:800}
+
+    /* ===== GALLERY (inspired by modern barbers) ===== */
+    .gallery{max-width:1100px;margin:34px auto;padding:0 18px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery-grid img{width:100%;height:200px;object-fit:cover;border-radius:10px;display:block;filter:contrast(1.05) saturate(1.05)}
+    .section-title{font-size:1.3rem;margin:18px 0}
+
+    /* ===== PRICING & BOOKING ===== */
+    .pricing-book{display:grid;grid-template-columns:1fr 420px;gap:28px;max-width:1200px;margin:34px auto;padding:0 18px}
+    .pricing{display:flex;flex-direction:column;gap:14px}
+    .plan{background:#0d0d0e;padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .plan h5{margin-bottom:6px}
+    .book-card{background:#0d0d0e;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .form-row{display:flex;gap:8px}
+    input,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff}
+    label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px}
+
+    /* ===== TESTIMONIALS & FOOTER ===== */
+    .testimonials{max-width:1000px;margin:34px auto;padding:0 18px}
+    .test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .test-card{background:#0f0f11;padding:16px;border-radius:10px}
+    footer{margin-top:40px;padding:30px;text-align:center;color:var(--muted);font-size:.95rem}
+
+    /* ===== small screens ===== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .pricing-book{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .menu{display:none}
+      .gallery-grid{grid-template-columns:1fr}
+      .hero-left h2{font-size:1.6rem}
+      .hero-right{height:220px}
+    }
+
+    /* little interactions */
+    .card, .plan{transition:transform .22s ease}
+    .card:hover,.plan:hover{transform:translateY(-6px)}
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">IDS</div>
+      <div><h1>Ideal Barber Shop</h1><div style="font-size:.8rem;color:var(--muted)">Classic + Modern Cuts</div></div>
+    </div>
+    <nav class="menu">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#book">Book</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Bold cuts. Sharp fades. Timeless style.</h2>
+        <p>We combine classic barbering with modern technique. Walk-ins welcome — book online for guaranteed times.</p>
+        <div class="cta-row">
+          <button class="btn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Now</button>
+          <button class="btn ghost" onclick="alert('View Services below')">View Services</button>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true"></div>
+    </section>
+
+    <!-- SERVICES CARDS -->
+    <section id="services" class="cards" aria-label="Services">
+      <div class="card"><h4>Classic Cut</h4><div class="price">R180</div><p style="color:var(--muted);margin-top:8px">Precision clipper & scissor finish.</p></div>
+      <div class="card"><h4>Fades</h4><div class="price">R220</div><p style="color:var(--muted);margin-top:8px">Skin, low, mid and high fades.</p></div>
+      <div class="card"><h4>Beard & Shave</h4><div class="price">R150</div><p style="color:var(--muted);margin-top:8px">Hot towel and straight razor finish.</p></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery" aria-label="Gallery">
+      <h3 class="section-title">Shop Gallery</h3>
+      <div class="gallery-grid">
+        <img src="Low-Temp-Fade-with-Edge-Up.jpg" alt="cut 1" loading="lazy">
+        <img src="Timeless-Taper-Fade-Hairstyle-for-Large-Men-650x813.jpeg" alt="cut 2" loading="lazy">
+        <img src="Very-Young-Crop-with-Skin-Drop-Fade-500x624.jpg" alt="cut 3" loading="lazy">
+      </div>
+    </section>
+
+    <!-- PRICING & BOOK -->
+    <section class="pricing-book" id="book" aria-label="Booking">
+      <div class="pricing">
+        <h3 class="section-title">Pricing</h3>
+        <div class="plan"><h5>Basic</h5><div class="price">R180</div><div style="color:var(--muted)">Cut & style</div></div>
+        <div class="plan"><h5>Standard</h5><div class="price">R299</div><div style="color:var(--muted)">Cut + beard</div></div>
+        <div class="plan"><h5>Premium</h5><div class="price">R399</div><div style="color:var(--muted)">Cut + shave + mask</div></div>
+      </div>
+
+      <aside class="book-card">
+        <h4>Book an Appointment</h4>
+        <form id="barberForm" onsubmit="return submitBarberForm(event)">
+          <label for="name">Full name</label><input id="name" required>
+          <label for="phone">Cellphone</label><input id="phone" inputmode="tel" placeholder="0812345678" required>
+          <label for="service">Service</label>
+          <select id="service">
+            <option>Classic Cut - R180</option>
+            <option>Fade - R220</option>
+            <option>Beard & Shave - R150</option>
+          </select>
+          <label for="date">Preferred Date & Time</label><input id="date" type="datetime-local" required>
+          <button class="btn full-btn" type="submit" style="width:100%">Confirm & Email</button>
+        </form>
+        <small style="color:var(--muted);display:block;margin-top:10px">This demo saves bookings to your browser (no server). Replace with real backend for production.</small>
+      </aside>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <h3 class="section-title">What clients say</h3>
+      <div class="test-grid">
+        <div class="test-card">"Best fade in town — every time." — J. Ntsabo</div>
+        <div class="test-card">"Clean space and friendly barbers." — P. Mbeki</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Northcut Barbers — Demo • Designed as a demo using modern barbershop patterns.
+  </footer>
+
+  <script>
+    // demo booking: saves to localStorage and shows a basic "email" simulation
+    function submitBarberForm(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      const service=document.getElementById('service').value;
+      const date=document.getElementById('date').value;
+      if(!name||!phone||!date){ alert('Please complete all fields'); return }
+      const bookings=JSON.parse(localStorage.getItem('barberBookings')||'[]');
+      bookings.push({name,phone,service,date,created: new Date().toISOString()});
+      localStorage.setItem('barberBookings', JSON.stringify(bookings));
+      alert('Booking saved locally. (Demo) — A real site would email a confirmation and process payment.');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
+
